@@ -1,0 +1,693 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================
+   SCROLLBAR STYLES
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+/* ============================================
+   DARK MODE SCROLLBAR
+   ============================================ */
+
+body.dark-mode::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+body.dark-mode::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 10px;
+}
+
+body.dark-mode::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+body.dark-mode {
+  scrollbar-color: #475569 #1e293b;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Print styles */
+@media print {
+  .MuiAppBar-root,
+  .MuiDrawer-root,
+  .MuiButton-root {
+    display: none !important;
+  }
+  .MuiPaper-root {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Selection color */
+::selection {
+  background: #6366f1;
+  color: white;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* ============================================
+   DARK MODE - COMPLETE FIX
+   ============================================ */
+
+/* Dark Mode Text Colors */
+body.dark-mode {
+  background-color: #0B1120;
+  color: #F1F5F9;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+  color: #F1F5F9;
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode div,
+body.dark-mode li {
+  color: #E2E8F0;
+}
+
+/* Dark Mode Cards */
+body.dark-mode .MuiCard-root {
+  background-color: #1A2332 !important;
+  border-color: #2D3A4F !important;
+}
+
+body.dark-mode .MuiCardContent-root {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiTypography-root {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiTypography-colorTextSecondary {
+  color: #94A3B8 !important;
+}
+
+/* Dark Mode Paper */
+body.dark-mode .MuiPaper-root {
+  background-color: #1A2332 !important;
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode TextField */
+body.dark-mode .MuiInputBase-root {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiInputLabel-root {
+  color: #94A3B8 !important;
+}
+
+body.dark-mode .MuiOutlinedInput-notchedOutline {
+  border-color: #2D3A4F !important;
+}
+
+body.dark-mode .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #6366f1 !important;
+}
+
+body.dark-mode .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #6366f1 !important;
+  border-width: 2px !important;
+}
+
+/* Dark Mode Buttons */
+body.dark-mode .MuiButton-root {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiButton-outlined {
+  border-color: #2D3A4F !important;
+}
+
+body.dark-mode .MuiButton-outlined:hover {
+  border-color: #6366f1 !important;
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* Dark Mode Table */
+body.dark-mode .MuiTable-root {
+  background-color: #1A2332 !important;
+}
+
+body.dark-mode .MuiTableRow-root {
+  background-color: #1A2332 !important;
+}
+
+body.dark-mode .MuiTableRow-root:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+body.dark-mode .MuiTableCell-root {
+  color: #E2E8F0 !important;
+  border-bottom-color: #2D3A4F !important;
+}
+
+body.dark-mode .MuiTableCell-head {
+  background-color: #0F172A !important;
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Chip */
+body.dark-mode .MuiChip-root {
+  background-color: #2D3A4F !important;
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiChip-label {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Avatar */
+body.dark-mode .MuiAvatar-root {
+  background-color: #2D3A4F !important;
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Divider */
+body.dark-mode .MuiDivider-root {
+  border-color: #2D3A4F !important;
+}
+
+/* Dark Mode Alert */
+body.dark-mode .MuiAlert-root {
+  background-color: #1A2332 !important;
+}
+
+body.dark-mode .MuiAlert-standardSuccess {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  color: #34D399 !important;
+}
+
+body.dark-mode .MuiAlert-standardError {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  color: #F87171 !important;
+}
+
+body.dark-mode .MuiAlert-standardWarning {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  color: #FBBF24 !important;
+}
+
+body.dark-mode .MuiAlert-standardInfo {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+  color: #818CF8 !important;
+}
+
+/* Dark Mode List */
+body.dark-mode .MuiListItem-root {
+  color: #E2E8F0 !important;
+}
+
+body.dark-mode .MuiListItemText-primary {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiListItemText-secondary {
+  color: #94A3B8 !important;
+}
+
+/* Dark Mode Menu */
+body.dark-mode .MuiMenu-paper {
+  background-color: #1A2332 !important;
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiMenuItem-root {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiMenuItem-root:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Dark Mode Dialog */
+body.dark-mode .MuiDialog-paper {
+  background-color: #1A2332 !important;
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiDialogTitle-root {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiDialogContent-root {
+  color: #E2E8F0 !important;
+}
+
+/* Dark Mode Select */
+body.dark-mode .MuiSelect-select {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiSelect-icon {
+  color: #94A3B8 !important;
+}
+
+/* Dark Mode Accordion */
+body.dark-mode .MuiAccordion-root {
+  background-color: #1A2332 !important;
+  border-color: #2D3A4F !important;
+}
+
+body.dark-mode .MuiAccordionSummary-root {
+  background-color: #0F172A !important;
+}
+
+body.dark-mode .MuiAccordionSummary-content {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiAccordionDetails-root {
+  color: #E2E8F0 !important;
+}
+
+/* Dark Mode Tabs */
+body.dark-mode .MuiTab-root {
+  color: #94A3B8 !important;
+}
+
+body.dark-mode .MuiTab-root.Mui-selected {
+  color: #818CF8 !important;
+}
+
+/* Dark Mode Table Container */
+body.dark-mode .MuiTableContainer-root {
+  background-color: #1A2332 !important;
+}
+
+/* Dark Mode Calendar Picker */
+body.dark-mode input[type="month"] {
+  color: #F1F5F9 !important;
+  background-color: #0F172A !important;
+}
+
+body.dark-mode input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(2);
+}
+
+/* Dark Mode Tooltip */
+body.dark-mode .MuiTooltip-tooltip {
+  background-color: #1A2332 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid #2D3A4F !important;
+}
+
+/* Dark Mode Skeleton */
+body.dark-mode .MuiSkeleton-root {
+  background-color: #2D3A4F !important;
+}
+
+/* Dark Mode Badge */
+body.dark-mode .MuiBadge-badge {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Chip Outlined */
+body.dark-mode .MuiChip-outlined {
+  border-color: #2D3A4F !important;
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Rating */
+body.dark-mode .MuiRating-iconEmpty {
+  color: #2D3A4F !important;
+}
+
+/* Dark Mode Switch */
+body.dark-mode .MuiSwitch-track {
+  background-color: #2D3A4F !important;
+}
+
+body.dark-mode .MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track {
+  background-color: #6366f1 !important;
+}
+
+/* Dark Mode Breadcrumbs */
+body.dark-mode .MuiBreadcrumbs-root {
+  color: #94A3B8 !important;
+}
+
+/* Dark Mode Pagination */
+body.dark-mode .MuiPaginationItem-root {
+  color: #94A3B8 !important;
+}
+
+body.dark-mode .MuiPaginationItem-root.Mui-selected {
+  background-color: #6366f1 !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark Mode Stepper */
+body.dark-mode .MuiStepLabel-root {
+  color: #94A3B8 !important;
+}
+
+body.dark-mode .MuiStepLabel-active {
+  color: #818CF8 !important;
+}
+
+/* Dark Mode Toggle Button */
+body.dark-mode .MuiToggleButton-root {
+  border-color: #2D3A4F !important;
+  color: #94A3B8 !important;
+}
+
+body.dark-mode .MuiToggleButton-root.Mui-selected {
+  background-color: rgba(99, 102, 241, 0.2) !important;
+  color: #818CF8 !important;
+}
+
+/* Dark Mode Speed Dial */
+body.dark-mode .MuiSpeedDial-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Timeline */
+body.dark-mode .MuiTimeline-root {
+  color: #E2E8F0 !important;
+}
+
+/* Dark Mode Tree View */
+body.dark-mode .MuiTreeItem-root {
+  color: #E2E8F0 !important;
+}
+
+/* Dark Mode Autocomplete */
+body.dark-mode .MuiAutocomplete-root {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiAutocomplete-inputRoot {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiAutocomplete-popper {
+  background-color: #1A2332 !important;
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Date Picker */
+body.dark-mode .MuiPickersDay-root {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiPickersDay-root.Mui-selected {
+  background-color: #6366f1 !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark Mode Time Picker */
+body.dark-mode .MuiClockPicker-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Mobile Picker */
+body.dark-mode .MuiMobileDateTimePicker-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Drawer */
+body.dark-mode .MuiDrawer-paper {
+  background-color: #0F172A !important;
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode AppBar */
+body.dark-mode .MuiAppBar-root {
+  background-color: #1A2332 !important;
+  color: #F1F5F9 !important;
+  border-bottom: 1px solid #2D3A4F !important;
+}
+
+/* Dark Mode Bottom Navigation */
+body.dark-mode .MuiBottomNavigation-root {
+  background-color: #1A2332 !important;
+}
+
+body.dark-mode .MuiBottomNavigationAction-root {
+  color: #94A3B8 !important;
+}
+
+body.dark-mode .MuiBottomNavigationAction-root.Mui-selected {
+  color: #818CF8 !important;
+}
+
+/* Dark Mode Card Action Area */
+body.dark-mode .MuiCardActionArea-root {
+  color: #E2E8F0 !important;
+}
+
+/* Dark Mode Expansion Panel */
+body.dark-mode .MuiExpansionPanel-root {
+  background-color: #1A2332 !important;
+  border-color: #2D3A4F !important;
+}
+
+/* Dark Mode Grid List */
+body.dark-mode .MuiGridListTile-root {
+  color: #E2E8F0 !important;
+}
+
+/* Dark Mode Image List */
+body.dark-mode .MuiImageListItem-root {
+  color: #E2E8F0 !important;
+}
+
+/* Dark Mode List Subheader */
+body.dark-mode .MuiListSubheader-root {
+  color: #94A3B8 !important;
+}
+
+/* Dark Mode Mobile Stepper */
+body.dark-mode .MuiMobileStepper-root {
+  background-color: #1A2332 !important;
+}
+
+/* Dark Mode Popover */
+body.dark-mode .MuiPopover-paper {
+  background-color: #1A2332 !important;
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Snackbar */
+body.dark-mode .MuiSnackbarContent-root {
+  background-color: #1A2332 !important;
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Table Footer */
+body.dark-mode .MuiTableFooter-root {
+  background-color: #0F172A !important;
+}
+
+body.dark-mode .MuiTableFooter-root .MuiTableCell-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Table Sort Label */
+body.dark-mode .MuiTableSortLabel-root {
+  color: #94A3B8 !important;
+}
+
+body.dark-mode .MuiTableSortLabel-root.Mui-active {
+  color: #818CF8 !important;
+}
+
+/* Dark Mode Toggle Button Group */
+body.dark-mode .MuiToggleButtonGroup-root {
+  border-color: #2D3A4F !important;
+}
+
+/* Dark Mode Tree Item */
+body.dark-mode .MuiTreeItem-label {
+  color: #E2E8F0 !important;
+}
+
+/* Dark Mode Tab Panel */
+body.dark-mode .MuiTabPanel-root {
+  color: #E2E8F0 !important;
+}
+
+/* Dark Mode Timeline Connector */
+body.dark-mode .MuiTimelineConnector-root {
+  background-color: #2D3A4F !important;
+}
+
+/* Dark Mode Timeline Dot */
+body.dark-mode .MuiTimelineDot-root {
+  background-color: #1A2332 !important;
+  border-color: #2D3A4F !important;
+}
+
+/* Dark Mode Pickers Toolbar */
+body.dark-mode .MuiPickersToolbar-root {
+  background-color: #0F172A !important;
+}
+
+body.dark-mode .MuiPickersToolbarText-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Static Date Picker */
+body.dark-mode .MuiStaticDatePicker-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Year Picker */
+body.dark-mode .MuiYearPicker-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Month Picker */
+body.dark-mode .MuiMonthPicker-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Calendar Picker Icon */
+body.dark-mode .MuiPickersCalendarHeader-switchHeader {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiPickersCalendarHeader-dayLabel {
+  color: #94A3B8 !important;
+}
+
+/* Dark Mode Date Range Picker */
+body.dark-mode .MuiDateRangePicker-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Keyboard Date Picker */
+body.dark-mode .MuiKeyboardDatePicker-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Desktop Date Picker */
+body.dark-mode .MuiDesktopDatePicker-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Mobile Date Picker */
+body.dark-mode .MuiMobileDatePicker-root {
+  color: #F1F5F9 !important;
+}
+
+/* Dark Mode Pickers Day */
+body.dark-mode .MuiPickersDay-day {
+  color: #F1F5F9 !important;
+}
+
+body.dark-mode .MuiPickersDay-day.Mui-selected {
+  background-color: #6366f1 !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark Mode Pickers Day Disabled */
+body.dark-mode .MuiPickersDay-day.Mui-disabled {
+  color: #2D3A4F !important;
+}
+
+/* Dark Mode Pickers Day Outside */
+body.dark-mode .MuiPickersDay-dayOutside {
+  color: #2D3A4F !important;
+}
+
+/* ============================================
+   CALENDAR PICKER ICON - DARK MODE FIX
+   ============================================ */
+
+:root {
+  --calendar-icon-filter: none;
+}
+
+body.dark-mode {
+  --calendar-icon-filter: invert(1) brightness(2);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.slide-up {
+  animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
